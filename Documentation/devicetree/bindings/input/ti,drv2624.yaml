@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: http://devicetree.org/schemas/input/ti,drv2624.yaml#
+$schema: http://devicetree.org/meta-schemas/core.yaml#
+
+title: Texas Instruments DRV2624 Haptics Driver
+
+description: |
+  Driver for the DRV2624 haptics controller using
+  Real-Time Playback (RTP) mode for vibration control.
+
+  The DRV2624 is a haptics driver IC that provides vibration
+  control for both ERM and LRA motors.
+
+  Product Page: http://www.ti.com/product/DRV2624
+
+
+maintainers:
+  - Aaron Lelouvier <aaron.lelouvier@pm.me>
+
+properties:
+  compatible:
+    const: ti,drv2624
+
+  reg:
+    maxItems: 1
+
+  reset-gpios:
+    maxItems: 1
+    description: GPIO spec for the reset pin (optional)
+
+required:
+  - compatible
+  - reg
+
+additionalProperties: false
+
+examples:
+  - |
+    #include <dt-bindings/gpio/gpio.h>
+
+    i2c {
+        #address-cells = <1>;
+        #size-cells = <0>;
+
+        haptics@5a {
+            compatible = "ti,drv2624";
+            reg = <0x5a>;
+            reset-gpios = <&tlmm 11 GPIO_ACTIVE_HIGH>;
+        };
+    };
